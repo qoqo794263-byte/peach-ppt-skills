@@ -1,0 +1,4 @@
+interface:
+  display_name: "peach-PPT-skills"
+  short_description: "制作或改版课程与专业 PPT，逐页检查观众能否跟上主线、快速读懂并分清重点"
+  default_prompt: "使用 $peach-ppt-skills 按现有模板和本次反馈修改 PPT，逐页检查信息推进、阅读成本和视觉层级。"
