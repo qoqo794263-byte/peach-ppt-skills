@@ -2,7 +2,9 @@
 
 **黄桃 Kew** · 适用于 Claude、Claude Code 和 Codex 的中文 PPT 技能
 
-我在 [Deckary 开源的咨询演示技能 consulting-slides](https://deckary.com/blog/claude-powerpoint-skills) 基础上，结合自己反复做 PPT、改 PPT 的经验，重点改进了三个方面。
+过去六年，从世界 500 强企业的内部汇报到日常学习，我在不同场景中反复制作和修改 PPT。改稿时，我常问自己，观众看完这一页，能多理解什么？又凭什么相信这个结论？
+
+我把这些经验融入了 Peach PPT Skills，在 [Deckary 开源的咨询演示技能 consulting-slides](https://deckary.com/blog/claude-powerpoint-skills) 基础上，重点改进了三个方面。
 
 - **视觉表达**　让图表讲清数据和关系，随你提供的模板调整大小、间距、字体与配色。
 - **故事线的连贯性**　把每页标题连起来读，能顺着同一个问题从证据走到结论。逐页展开框架时，观众也能看出当前讲到哪里。
@@ -68,7 +70,5 @@
 ## 更新与来源
 
 下载链接始终指向最新正式版。已安装的副本需要重新上传或替换，更新前请先备份自己的修改。
-
-作者 **黄桃 Kew**。这个技能来自我对 PPT 改稿的持续整理。我关心的是观众看完每一页，多理解了什么，又凭什么相信这个结论。
 
 欢迎下载、安装并使用本技能制作演示。方法借鉴 Deckary consulting-slides，详见[方法来源与第三方说明](skills/peach-ppt-skills/references/sources.md)。
