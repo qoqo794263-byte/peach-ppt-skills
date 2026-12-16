@@ -2,7 +2,13 @@
 
 **黄桃 Kew** · 适用于 Claude、Claude Code 和 Codex 的中文 PPT 技能
 
-把一份材料整理成观众能跟上的演示。你可以从零开始，也可以给 AI 一份已有 PPT，让它沿用模板，只改你指定的页面。
+我在 [Deckary 开源的咨询演示技能 consulting-slides](https://deckary.com/blog/claude-powerpoint-skills) 基础上，结合自己反复做 PPT、改 PPT 的经验，重点改进了三个方面。
+
+- **视觉表达**　让图表讲清数据和关系，随你提供的模板调整大小、间距、字体与配色。
+- **故事线的连贯性**　把每页标题连起来读，能顺着同一个问题从证据走到结论。逐页展开框架时，观众也能看出当前讲到哪里。
+- **信息效率**　删掉重复结论和无意义的小字，保留读懂数据、判断结论所需的依据和条件。
+
+欢迎大家[提建议、分享使用体验](https://github.com/qoqo794263-byte/peach-ppt-skills/issues/new)。如果哪一页让你读得费劲，也欢迎告诉我你原本希望它怎么讲。公开分享截图前，请先隐去敏感信息。
 
 **[下载最新版安装包](https://github.com/qoqo794263-byte/peach-ppt-skills/releases/latest/download/peach-ppt-skills.zip)**　·　[安装教程](#安装教程)　·　[查看 18 个图文示例](docs/images/visual-gallery.png)　·　[版本记录](https://github.com/qoqo794263-byte/peach-ppt-skills/releases)
 
