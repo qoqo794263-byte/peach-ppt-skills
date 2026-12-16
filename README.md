@@ -1,74 +1,84 @@
 # Peach PPT Skills
 
-**黄桃 Kew** · 适用于 Claude、Claude Code 和 Codex 的中文 PPT 技能
+**By 黄桃 Kew** · A PowerPoint skill for Claude, Claude Code, and Codex
 
-过去六年，从世界 500 强企业的内部汇报到日常学习，我在不同场景中反复制作和修改 PPT。改稿时，我常问自己，观众看完这一页，能多理解什么？又凭什么相信这个结论？
+Over the past six years, I’ve made and revised slides for everything from my day-to-day studies to internal briefings at Fortune 500 companies.
 
-我把这些经验融入了 Peach PPT Skills，在 [Deckary 开源的咨询演示技能 consulting-slides](https://deckary.com/blog/claude-powerpoint-skills) 基础上，重点改进了三个方面。
+When I make slides for myself, I can fill in the gaps from memory. An audience has to be able to follow the reasoning on the page. So when I revise a slide, I ask two questions. **What will people understand after seeing it? What gives them reason to believe it?**
 
-- **视觉表达**　让图表讲清数据和关系，随你提供的模板调整大小、间距、字体与配色。
-- **故事线的连贯性**　把每页标题连起来读，能顺着同一个问题从证据走到结论。逐页展开框架时，观众也能看出当前讲到哪里。
-- **信息效率**　删掉重复结论和无意义的小字，保留读懂数据、判断结论所需的依据和条件。
+I built Peach PPT Skills on [Deckary’s open-source consulting-slides skill](https://deckary.com/blog/claude-powerpoint-skills), focusing on three things.
 
-欢迎大家[提建议、分享使用体验](https://github.com/qoqo794263-byte/peach-ppt-skills/issues/new)。如果哪一页让你读得费劲，也欢迎告诉我你原本希望它怎么讲。公开分享截图前，请先隐去敏感信息。
+- **Visual clarity.** Choose a chart that makes the relationship visible. Fit its typography, spacing, and colors to the deck.
+- **A coherent story.** Read the slide titles in order. They should take the audience from the question through the evidence to the conclusion.
+- **Information efficiency.** Cut captions that repeat the headline. Keep the details that change how people interpret a number or a claim.
 
-**[下载最新版安装包](https://github.com/qoqo794263-byte/peach-ppt-skills/releases/latest/download/peach-ppt-skills.zip)**　·　[安装教程](#安装教程)　·　[查看 18 个图文示例](docs/images/visual-gallery.png)　·　[版本记录](https://github.com/qoqo794263-byte/peach-ppt-skills/releases)
+**[Download the latest ZIP](https://github.com/qoqo794263-byte/peach-ppt-skills/releases/latest/download/peach-ppt-skills.zip)** · [Installation](#installation) · [18 visual examples](#choosing-a-visual) · [Release notes](https://github.com/qoqo794263-byte/peach-ppt-skills/releases)
 
-## 同一组信息，放进两套模板
+The skill instructions and bundled reference gallery are written in Chinese. You can specify the language of your presentation in your prompt.
 
-![两套模板中，72% 的点阵和缺席原因问题树采用不同的字体、间距、形状和配色](docs/images/template-match.png)
+## One finding, two templates
 
-假设 100 人报名，72 人到场。点阵图让观众直观看到比例。至于另外 28 人为什么没来，材料还没有证据。问题树把时间、地点和提醒列为**待验证**的方向。
+![Two layouts show the same 72 percent attendance rate and three possible explanations for absences.](docs/images/attendance.svg)
 
-换模板时，图形按新页面的内容区重排，保留数据比例和推理关系。上图为示意数据和排版样例。
+Imagine 100 people registered for an event and 72 attended. A dot grid shows the turnout. But the count alone can’t tell us why the other 28 stayed away. The issue tree gives the team three questions to investigate.
 
-## 安装教程
+The two layouts use different fonts, spacing, colors, and shapes. Both preserve the numbers and the distinction between **what we know** and **what we still need to ask**.
 
-先下载上方的 **peach-ppt-skills.zip**。请选发布页 Assets 下的同名文件。GitHub 自动生成的 Source code 压缩包包含整个仓库，目录结构不同。
+## Installation
 
-### Claude 网页或桌面应用
+Use **peach-ppt-skills.zip** under Assets on the [latest release](https://github.com/qoqo794263-byte/peach-ppt-skills/releases/latest). GitHub’s automatic source archives contain the entire repository and have a different folder structure.
 
-1. 在设置中确认已启用代码执行和文件创建。团队账号还需管理员开放自定义技能。
-2. 打开 [Plugins](https://claude.ai/plugins)，选择 Add → Upload plugin。如果侧栏显示 Customize，选择 Skills → ＋ → Create skill → Upload a skill。
-3. 上传刚下载的 ZIP，无需解压。确认列表里出现并启用了 `peach-ppt-skills`，新建对话试用。
+### Claude on the web or desktop
 
-若界面不同，请看 [Claude 官方安装说明](https://support.claude.com/en/articles/12512180-use-skills-in-claude)。
+1. Enable code execution and file creation in Settings. Managed workspaces may also require an administrator to enable custom skills.
+2. Open [Plugins](https://claude.ai/plugins) and choose **Add → Upload plugin**. If your sidebar shows **Customize**, choose **Skills → + → Create skill → Upload a skill**.
+3. Upload the ZIP without extracting it. Check that `peach-ppt-skills` is enabled, then start a new conversation.
 
-### Codex 或 Claude Code
+[Claude’s installation guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
-解压 ZIP，把整个 `peach-ppt-skills` 文件夹放进下表对应目录。保留 references 和 agents 子目录。只需选择你使用的工具和一种安装范围。
+### Codex or Claude Code
 
-| 工具 | 所有项目 | 仅当前项目（相对项目根目录） |
+Extract the ZIP. Place the entire `peach-ppt-skills` folder, including `references` and `agents`, in one of these directories.
+
+| Tool | All projects | One project, relative to its root |
 | --- | --- | --- |
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Claude Code | `~/.claude/skills/` | `.claude/skills/` |
 
-`~` 表示用户主目录。目录不存在时先创建。安装后应能直接找到例如 `~/.agents/skills/peach-ppt-skills/SKILL.md`，中间不要多套一层同名文件夹。
+Here, `~` is your home directory. Create the destination if needed. For a user-wide Codex installation, the file should be at `~/.agents/skills/peach-ppt-skills/SKILL.md`. Check for an extra nested folder if the skill doesn’t appear.
 
-新开会话，在 Codex 输入 `$peach-ppt-skills`，或在 Claude Code 输入 `/peach-ppt-skills`，再附上需求。也可以把本仓库链接交给有本机文件权限的 AI，要求它只安装 [技能目录](skills/peach-ppt-skills)，并保留已有修改。
+Start a new session and type `$peach-ppt-skills` in Codex or `/peach-ppt-skills` in Claude Code, followed by your request. You can also ask an agent with local file access to install just the [skill folder](skills/peach-ppt-skills) and preserve any local edits.
 
-官方说明见 [Codex Skills](https://developers.openai.com/codex/skills/) 和 [Claude Code Skills](https://code.claude.com/docs/en/skills)。
+[Codex documentation](https://developers.openai.com/codex/skills/) · [Claude Code documentation](https://code.claude.com/docs/en/skills)
 
-## 第一次试用
+## Try it
 
-复制下面这段作为测试，不需要提供私人材料。
+> Use peach-ppt-skills to make a two-slide event review in English for the operations team. Of 100 people who registered, 72 attended. We don’t know why the other 28 missed it. Show turnout on slide one. On slide two, propose three questions for a follow-up survey. Keep observations separate from hypotheses. Deliver an editable PowerPoint file if possible.
 
-> 请使用 peach-ppt-skills 给活动运营团队做两页复盘。示例数据为 100 人报名、72 人到场，缺席原因未知。第一页讲到场率，第二页提出三个后续调查问题。区分事实和假设，优先交付可编辑的 PPTX。
+Check whether you can spot 72% immediately and whether the second slide leaves the causes open. If you supplied a template, compare the typography, colors, and spacing with a neighboring slide.
 
-检查结果时，看看第一页能否直接读出 72%，第二页有没有把猜测写成事实。若你上传了模板，再看两页的字体、配色和间距是否与模板一致。
+Creating, editing, and previewing a PPTX depends on the tools available in your AI app. If it can’t generate the file, the skill asks it to explain the limitation and provide a slide-by-slide plan.
 
-本技能提供制作方法和图示参考。实际生成、修改和预览 PPTX 需要宿主 AI 具备相应文件工具。无法生成文件时，技能会要求 AI 说明限制并提供逐页方案。
+## Choosing a visual
 
-## 图库怎么用
+Start with the question the audience needs to answer. Sometimes a single sentence does the job.
 
-先问这一页要让观众看懂什么，再决定是否画图。图形没有帮助时，一句话就够了。
+| Audience question | Visual options |
+| --- | --- |
+| How much, and what changed? | Dot grid, comparison bars, waterfall chart |
+| Where do people drop out or go next? | Funnel, Sankey diagram |
+| What shapes competition and priorities? | Porter’s Five Forces, two-axis matrix, value chain |
+| Who contributes what? | Ecosystem map, strategy house, McKinsey 7S |
+| What should we investigate? | Issue tree, fishbone diagram |
+| How does the process work over time? | Swimlane, flywheel, timeline, before-and-after process comparison |
+| What should people reflect on? | A single question in plain text |
 
-![18 个信息可视化与咨询结构图示例](docs/images/visual-gallery.png)
+[View all 18 examples in Chinese](docs/images/visual-gallery.png) · [Visual selection guide in Chinese](skills/peach-ppt-skills/references/visual-guide.md) · [Skill instructions in Chinese](skills/peach-ppt-skills/SKILL.md)
 
-[按问题查选图指南](skills/peach-ppt-skills/references/visual-guide.md) · [阅读技能正文](skills/peach-ppt-skills/SKILL.md)
+## Feedback and updates
 
-## 更新与来源
+I’d love to hear [what worked and what you’d change](https://github.com/qoqo794263-byte/peach-ppt-skills/issues/new). If a slide was hard to follow, tell me what you wanted the audience to see first. Please remove sensitive information before sharing screenshots.
 
-下载链接始终指向最新正式版。已安装的副本需要重新上传或替换，更新前请先备份自己的修改。
+The download link always points to the latest release. To update an installed copy, back up local changes and replace the folder or upload the new ZIP.
 
-欢迎下载、安装并使用本技能制作演示。方法借鉴 Deckary consulting-slides，详见[方法来源与第三方说明](skills/peach-ppt-skills/references/sources.md)。
+[Sources and third-party acknowledgments](skills/peach-ppt-skills/references/sources.md)
